@@ -36,14 +36,14 @@ export default function Projects() {
       </Reveal>
 
       <Reveal delay={80}>
-        <div role="tablist" aria-label="Filter projects by sector" className="mt-8 flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter projects by sector" className="mt-8 flex flex-wrap gap-2">
           {FILTERS.map((f) => {
             const on = f === filter;
             return (
               <button
                 key={f}
-                role="tab"
-                aria-selected={on}
+                type="button"
+                aria-pressed={on}
                 onClick={() => setFilter(f)}
                 className={`flex h-10 items-center gap-2 rounded-full border px-4 text-sm transition-all duration-200 active:scale-[0.97] ${
                   on ? TONE[f].on : "border-white/10 text-white/60 hover:border-white/25 hover:text-white"
@@ -52,7 +52,7 @@ export default function Projects() {
                 <span className={`h-1.5 w-1.5 rounded-full ${TONE[f].dot}`} />
                 {f}
                 <span
-                  className={`rounded-full px-1.5 font-mono text-[10px] ${on ? "bg-accent/20" : "bg-white/10"}`}
+                  className={`rounded-full px-1.5 font-mono text-[10px] ${on ? "bg-surface/60" : "bg-white/10"}`}
                 >
                   {count(f)}
                 </span>

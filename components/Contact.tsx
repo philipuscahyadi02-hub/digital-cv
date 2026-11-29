@@ -62,7 +62,7 @@ export default function Contact() {
         <div className="relative mt-10 flex flex-wrap items-center justify-center gap-4">
           <button
             onClick={copyEmail}
-            className="max-w-full break-all rounded-full bg-accent px-5 py-3 text-[13px] font-medium sm:px-6 sm:text-sm text-ink-950 transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-accent-soft hover:shadow-[0_8px_24px_-8px_rgb(var(--accent)/0.6)] active:translate-y-0 active:scale-[0.98]"
+            className="max-w-full break-all rounded-full bg-accent px-5 py-3 text-[13px] font-medium sm:px-6 sm:text-sm text-on-accent transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-accent-soft hover:shadow-[0_8px_24px_-8px_rgb(var(--accent)/0.6)] active:translate-y-0 active:scale-[0.98]"
           >
             {copied ? "Copied ✓" : profile.email}
           </button>

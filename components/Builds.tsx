@@ -121,7 +121,7 @@ export default function Builds() {
                   >
                     {preview}
                     <span className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-black/0 transition-colors duration-300 group-hover/play:bg-black/45">
-                      <span className="flex h-14 w-14 scale-75 items-center justify-center rounded-full bg-[#ff2a2a] text-white opacity-0 shadow-[0_0_0_6px_rgba(255,42,42,0.25)] transition-all duration-300 group-hover/play:scale-100 group-hover/play:opacity-100">
+                      <span className="flex h-14 w-14 scale-75 items-center justify-center rounded-full bg-[#d91f1f] text-[#fff] opacity-0 shadow-[0_0_0_6px_rgba(255,42,42,0.25)] transition-all duration-300 group-hover/play:scale-100 group-hover/play:opacity-100">
                         <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6" fill="currentColor" aria-hidden>
                           <path d="M8 5v14l11-7z" />
                         </svg>
@@ -162,7 +162,7 @@ export default function Builds() {
                     href={b.play}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#ff2a2a] px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_-6px_rgba(255,42,42,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff4040] active:translate-y-0 active:scale-[0.98]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#d91f1f] px-4 py-2 text-sm font-semibold text-[#fff] shadow-[0_6px_20px_-6px_rgba(255,42,42,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#c41818] active:translate-y-0 active:scale-[0.98]"
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
                       <path d="M8 5v14l11-7z" />
@@ -175,7 +175,7 @@ export default function Builds() {
                     href={b.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1 text-sm hover:underline ${t.link}`}
+                    className={`inline-flex items-center gap-1 py-1 text-sm hover:underline ${t.link}`}
                   >
                     Live demo <span aria-hidden>→</span>
                   </a>
@@ -185,7 +185,7 @@ export default function Builds() {
                     href={b.repo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1 text-sm hover:underline ${t.link}`}
+                    className={`inline-flex items-center gap-1 py-1 text-sm hover:underline ${t.link}`}
                   >
                     View on GitHub <span aria-hidden>→</span>
                   </a>

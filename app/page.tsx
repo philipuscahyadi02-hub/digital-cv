@@ -13,6 +13,12 @@ import ScrollFX from "@/components/ScrollFX";
 export default function Home() {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-on-accent"
+      >
+        Skip to content
+      </a>
       <div aria-hidden className="dot-grid pointer-events-none fixed inset-0 z-0" />
       <div aria-hidden className="ambient-glow pointer-events-none" />
       <div aria-hidden className="noise pointer-events-none fixed inset-0 z-0" />
@@ -20,7 +26,7 @@ export default function Home() {
       <ScrollProgress />
       <ScrollFX />
       <Nav />
-      <main className="relative z-10">
+      <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
         <Hero />
         <Experience />
         <Builds />
