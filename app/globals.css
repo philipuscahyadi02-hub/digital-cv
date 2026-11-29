@@ -16,6 +16,8 @@
   --accent: 125 211 192;
   --accent-soft: 155 230 214;
   --accent-dim: 63 111 102;
+  /* Text on accent-filled buttons */
+  --on-accent: 7 7 11;
   --scrollbar-track: 7 7 11;
   --scrollbar-thumb: 31 31 46;
   --scrollbar-thumb-hover: 42 42 61;
@@ -31,18 +33,19 @@
 
 :root[data-theme="light"] {
   /* Deeper versions so text in these hues keeps contrast on the light background */
-  --hue-sky: 29 100 200;
-  --hue-violet: 109 76 214;
-  --hue-amber: 160 105 10;
-  --hue-coral: 196 78 46;
-  --hue-rose: 200 50 120;
+  --hue-sky: 24 88 182;
+  --hue-violet: 98 64 200;
+  --hue-amber: 132 84 4;
+  --hue-coral: 168 60 30;
+  --hue-rose: 172 36 100;
   --surface: 250 249 247;
   --card: 10 10 20;
   --card-alpha: 0.035;
   --fg: 13 13 18;
   --accent: 13 118 108;
-  --accent-soft: 15 143 130;
+  --accent-soft: 10 98 90;
   --accent-dim: 178 218 211;
+  --on-accent: 255 255 255;
   --scrollbar-track: 250 249 247;
   --scrollbar-thumb: 214 212 208;
   --scrollbar-thumb-hover: 196 194 189;

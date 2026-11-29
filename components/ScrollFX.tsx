@@ -91,7 +91,7 @@ export default function ScrollFX() {
           >
             <span
               className={`font-mono text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
-                on ? `${s.text} opacity-100` : "text-white/50 opacity-0 group-hover:opacity-100"
+                on ? `${s.text} opacity-100` : "text-white/65 opacity-0 group-hover:opacity-100"
               }`}
             >
               {s.label}

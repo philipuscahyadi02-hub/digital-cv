@@ -88,7 +88,7 @@ export default function Skills() {
             </svg>
             Building with Claude
           </h3>
-          <a href="#builds" className="font-mono text-[11px] text-white/50 transition-colors hover:text-coral">
+          <a href="#builds" className="inline-block py-1 font-mono text-[11px] text-white/65 transition-colors hover:text-coral">
             See what I built →
           </a>
         </div>

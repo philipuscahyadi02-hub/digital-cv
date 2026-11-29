@@ -115,7 +115,7 @@ export default function Hero() {
               >
                 <CountUp value={s.value} start={mounted} delay={300 + i * 120} />
               </dd>
-              <dd className="mt-1 text-xs leading-snug text-white/55">{s.label}</dd>
+              <dd className="mt-1 text-xs leading-snug text-white/65">{s.label}</dd>
             </div>
           ))}
         </dl>
@@ -126,7 +126,7 @@ export default function Hero() {
         >
           <a
             href="#experience"
-            className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-ink-950 transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-accent-soft hover:shadow-[0_8px_24px_-8px_rgb(var(--accent)/0.6)] active:translate-y-0 active:scale-[0.98]"
+            className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-on-accent transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-accent-soft hover:shadow-[0_8px_24px_-8px_rgb(var(--accent)/0.6)] active:translate-y-0 active:scale-[0.98]"
           >
             View my work
           </a>

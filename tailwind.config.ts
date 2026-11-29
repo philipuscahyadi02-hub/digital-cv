@@ -9,8 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Fixed (never flips with theme) — used for text that sits on the
-        // accent-colored buttons, which stays dark in both light and dark mode.
+        // Fixed (never flips with theme).
         ink: {
           950: "#07070b",
           900: "#0b0b12",
@@ -33,6 +32,9 @@ const config: Config = {
           soft: "rgb(var(--accent-soft) / <alpha-value>)",
           dim: "rgb(var(--accent-dim) / <alpha-value>)",
         },
+        // Text on accent-filled buttons: dark on the bright dark-mode teal,
+        // white on the deep light-mode teal.
+        "on-accent": "rgb(var(--on-accent) / <alpha-value>)",
         signal: {
           DEFAULT: "#e6b95c",
         },

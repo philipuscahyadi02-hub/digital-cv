@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -15,6 +15,19 @@ export default function Nav() {
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the mobile menu and hands focus back to its button
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -52,7 +65,7 @@ export default function Nav() {
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
         <a
           href="#top"
-          className="font-mono text-sm tracking-tight text-white/90 hover:text-accent transition-colors"
+          className="-my-2 py-2 font-mono text-sm tracking-tight text-white/90 hover:text-accent transition-colors"
         >
           PC<span className="text-accent">.</span>
         </a>
@@ -86,7 +99,11 @@ export default function Nav() {
           <ThemeToggle />
 
           <button
-            aria-label="Toggle menu"
+            ref={menuButton}
+            type="button"
+            aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
             className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden"
           >
@@ -101,7 +118,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div className="border-t border-white/5 bg-surface/95 px-6 py-4 backdrop-blur-lg md:hidden">
+        <div id="mobile-menu" className="border-t border-white/5 bg-surface/95 px-6 py-4 backdrop-blur-lg md:hidden">
           <ul className="flex flex-col gap-1">
             {links.map((link) => (
               <li key={link.href}>
