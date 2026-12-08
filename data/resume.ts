@@ -233,7 +233,7 @@ export const builds: Build[] = [
       "A personal finance ledger for debts, subscriptions, day-to-day expenses and credit/paylater tracking. Built as an experiment with gstack, a Claude Code agent skill suite; row-level security as the sole security boundary.",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
     repo: "https://github.com/philipuscahyadi02-hub/wangku",
-    status: "Postponed",
+    status: "Replaced",
     preview: "wangku",
   },
 ];
