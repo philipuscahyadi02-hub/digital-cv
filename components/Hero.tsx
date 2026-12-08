@@ -97,7 +97,7 @@ export default function Hero() {
         </p>
 
         <dl
-          className={`reveal ${visible} mt-9 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4`}
+          className={`reveal ${visible} mt-9 grid max-w-3xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10`}
           style={{ transitionDelay: "240ms" }}
         >
           {profile.stats.map((s, i) => (

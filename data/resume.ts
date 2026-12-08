@@ -17,7 +17,6 @@ export const profile = {
   stats: [
     { value: "4 yrs", label: "BA, presales, product & data" },
     { value: "20+", label: "client demos, +10% demo-to-deal" },
-    { value: "100%", label: "on-time milestone delivery" },
     { value: "5", label: "products built with Claude" },
   ],
   summary:
