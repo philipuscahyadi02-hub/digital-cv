@@ -783,3 +783,87 @@
   0% { opacity: 0; transform: translate(-50%, -50%) rotate(-12deg) scale(2.2); }
   100% { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
 }
+
+/* ================= Transaction Ledger (Claude Artifact) ================= */
+.lg {
+  --brand: #1450d2;
+  --brand2: #0a3596;
+  --ink: #101828;
+  --muted: #667085;
+  --line: #e7eaf0;
+  --pos: #0f7b55;
+  position: relative;
+  height: 11rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  padding: 8px;
+  background: #f2f4f8;
+  border: 1px solid rgb(var(--fg) / 0.08);
+  color: var(--ink);
+  transition: opacity 0.6s ease;
+}
+.lg.on-fade { opacity: 0; }
+.lg.on-empty { transition: none; }
+
+.lg-hero {
+  border-radius: 12px;
+  padding: 7px 10px 8px;
+  color: #fff;
+  background: linear-gradient(140deg, var(--brand), var(--brand2));
+  box-shadow: 0 6px 16px rgba(20, 80, 210, 0.25);
+}
+.lg-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.lg-lbl { font-size: 9px; font-weight: 700; opacity: 0.85; }
+.lg-sync {
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  opacity: 0;
+  transition: opacity 0.3s, background 0.3s;
+}
+.lg-sync.is-on { opacity: 1; animation: lg-pulse 0.9s ease-in-out infinite; }
+.lg-sync.is-done { opacity: 1; background: rgba(60, 207, 145, 0.35); }
+@keyframes lg-pulse { 50% { background: rgba(255, 255, 255, 0.32); } }
+.lg-amt {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lg-amt small { font-size: 0.55em; margin-right: 3px; opacity: 0.9; }
+.lg-track { position: relative; height: 5px; margin-top: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.25); }
+.lg-track i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: #ffd166; transition: width 0.5s ease; }
+.lg-track em { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 2px; background: #fff; opacity: 0.9; }
+
+.lg-rows { list-style: none; margin: 6px 0 0; padding: 0 2px; display: grid; gap: 3px; }
+.lg-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  height: 25px;
+  padding: 0 7px;
+  border-radius: 9px;
+  background: #fff;
+  border: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.lg.on-rows .lg-row,
+.lg.on-fade .lg-row { opacity: 1; transform: none; }
+.lg-ico { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; }
+.lg-ico svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lg-name { overflow: hidden; font-size: 10px; font-weight: 700; line-height: 1.15; white-space: nowrap; text-overflow: ellipsis; }
+.lg-name small { display: block; overflow: hidden; font-size: 8px; font-weight: 500; color: var(--muted); text-overflow: ellipsis; }
+.lg-a { font-size: 10px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lg-a.in { color: var(--pos); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-row, .lg-track i, .lg { transition: none; }
+  .lg-sync.is-on { animation: none; }
+}

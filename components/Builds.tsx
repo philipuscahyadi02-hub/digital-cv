@@ -7,8 +7,10 @@ import SnitchPreview from "./previews/SnitchPreview";
 import WangkuPreview from "./previews/WangkuPreview";
 import OnikiriPreview from "./previews/OnikiriPreview";
 import TheaPreview from "./previews/TheaPreview";
+import LedgerPreview from "./previews/LedgerPreview";
+import BuildGuide from "./BuildGuide";
 
-// Each build wears its own app's colour: Tama pink, SNITCH alarm red/coral, WangKu banking blue.
+// Each build wears its own app's colour: Tama pink, SNITCH alarm red/coral, WangKu banking blue, the Ledger in the site's teal.
 const TONES = {
   tama: {
     card: "hover:border-rose/40",
@@ -41,6 +43,14 @@ const TONES = {
     chip: "border-violet/25 bg-violet/[0.06]",
     link: "text-violet",
     bar: "from-violet/80 to-violet/0",
+  },
+  ledger: {
+    card: "hover:border-accent/40",
+    glow: "bg-accent/15",
+    tag: "text-accent",
+    chip: "border-accent/25 bg-accent/[0.06]",
+    link: "text-accent",
+    bar: "from-accent/80 to-accent/0",
   },
   wangku: {
     card: "hover:border-sky/40",
@@ -108,6 +118,7 @@ export default function Builds() {
                     {b.preview === "wangku" && <WangkuPreview />}
                     {b.preview === "onikiri" && <OnikiriPreview />}
                     {b.preview === "thea" && <TheaPreview />}
+                    {b.preview === "ledger" && <LedgerPreview />}
                   </>
                 );
                 // A playable build: the preview links straight to the live site (new tab)
@@ -180,6 +191,7 @@ export default function Builds() {
                     Live demo <span aria-hidden>→</span>
                   </a>
                 )}
+                {b.guide && <BuildGuide src={b.guide} name={b.name} className={t.link} />}
                 {b.repo && (
                   <a
                     href={b.repo}

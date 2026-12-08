@@ -130,7 +130,7 @@ export const skills = {
     "Data Warehousing (DWH)",
     "API (JSON)",
   ],
-  // What I've actually built with Claude: Tama, WangKu, SNITCH and this site.
+  // What I've actually built with Claude: Tama, WangKu, SNITCH, the Transaction Ledger and this site.
   claude: [
     "Claude Code (agentic coding)",
     "Claude Agent SDK",
@@ -170,7 +170,9 @@ export type Build = {
   /** Show as a wide card across the whole row. */
   featured?: boolean;
   /** Optional animated preview at the top of the card. */
-  preview?: "tama" | "snitch" | "wangku" | "onikiri" | "thea";
+  preview?: "tama" | "snitch" | "wangku" | "onikiri" | "thea" | "ledger";
+  /** A build guide (.md in /public) shown in a pop-up on the card. */
+  guide?: string;
 };
 
 export const builds: Build[] = [
@@ -212,6 +214,17 @@ export const builds: Build[] = [
     stack: ["TypeScript", "Supabase", "PostgreSQL", "Edge Functions", "Vercel"],
     play: "https://snitchbylip.vercel.app",
     preview: "snitch",
+  },
+  {
+    name: "Transaction Ledger",
+    tagline: "Personal finance ledger · Claude Artifact",
+    description:
+      "My replacement for WangKu, built for personal use and to learn Claude Artifacts and scheduled jobs. A Claude scheduled job runs every 6 hours, reads bank, e-wallet and ride-hailing emails from Gmail, parses Indonesian amount formats, dedupes by message ID and writes categorised rows to a Google Sheet. The dashboard Artifact reads that sheet live: spend vs budget pace, where the money went, transfers, manual entry, and credit-card/PayLater bill reconciliation.",
+    stack: ["Claude Artifacts", "Claude Scheduled Tasks", "Claude Skills", "MCP (Gmail, Sheets)", "Google Sheets", "JavaScript"],
+    status: "Personal",
+    statusTone: "info",
+    preview: "ledger",
+    guide: "/builds/transaction-ledger-build.md",
   },
   {
     name: "WangKu",
