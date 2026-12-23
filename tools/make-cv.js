@@ -21,7 +21,7 @@ const PAGE_W = 11906, MARGIN = 850;
 const CONTENT = PAGE_W - MARGIN * 2;
 
 // Every number is bold (one simple rule reads as consistent): 20+, 10%, 3, 50+ ...
-const METRIC = /(\d+(?:[.,]\d+)?(?:\+|%)?)/g;
+const METRIC = /(?<![A-Za-z])(\d+(?:[.,]\d+)?(?:\+|%)?)(?![A-Za-z])/g;
 
 const r = (text, o = {}) => new TextRun({ text, font: FONT, size: o.size ?? 19, color: o.color ?? TEXT, bold: o.bold, italics: o.italics });
 const withMetrics = (text) => text.split(METRIC).map((part, i) => r(part, { bold: i % 2 === 1 }));
@@ -51,43 +51,50 @@ const roleLine = (title, org, dates, o = {}) => p([
 // ---------- content ----------
 const jobs = [
   { title: "Data Analyst — Strategy Division", org: "Oona Insurance", dates: "01/2026 – Present", bullets: [
-    "Automated Statement of Account (SOA) audit and reconciliation across Finance, Underwriting, Claims and Partnerships, saving 2 mandays per reporting cycle and eliminating manual errors in partner validations",
+    { heading: "Théa, in-house BI platform: Product Owner & Developer, building with Claude" },
+    "Replaced mostly manual Excel reporting with a single source of truth for the business",
+    "Built the Multifinance, Loss Incurred Daily and Digital & Partnership modules, from business request through UAT to production",
+    "Improved the Production and Renewals modules: cross-filtering slicers, branch drill-down to partner plan, daily trends, like-for-like month comparisons, larger Excel exports and a branch activity report",
+    { heading: "Data analysis and automation" },
+    "Automated Statement of Account (SOA) audit and reconciliation across Finance, Underwriting, Claims and Partnerships, saving 2 mandays per reporting cycle",
     "Analyzed underwriting, claims and renewal performance across 10 classes of business and 9 distribution channels, modeling GWP and loss ratio across multi-year cohorts",
     "Hardened 4 daily stored-procedure pipelines and built self-service Power BI dashboards that cut reliance on manual Excel reporting",
-    "Théa (Oona's in-house BI platform), as Product Manager and developer building with Claude: improved the main Production module (cross-filtering slicers, branch drill-down to partner plan, Excel export, daily trends) and built the Multifinance and Loss Incurred Daily modules, from business request through UAT to release",
     "Orchestrated the data flow end to end: raw source data → on-premise DWH → analytics DWH → AWS → Théa",
   ] },
   { title: "Senior Business Analyst & Presales Consultant", org: "PT Accelist Lentera Indonesia", dates: "06/2025 – 12/2025", bullets: [
     "Led the full Requirement Gathering phase for a new Lexus unit implementation, adapting Toyota’s existing business processes to the Lexus framework",
     "Conducted technical assessments for potential projects (small ERP for data management, Toyota ERP CR for Surat Jalan, Toyota ticketing for after-sales compliance) to define scope and solution proposals",
     "Acted as Technical Consultant in Presales, translating client needs into viable technology solutions and supporting internal tools integration design",
-    "Redefined project scope and pre-requirement documentation, shaping early requirements for a streamlined, high-quality delivery",
     "Managed product delivery through UAT and Warranty phases: tracked issues, ensured bug fixes and led implementation training",
     "Headed project documentation and UI/UX design for cross-functional alignment, and supported development with test cases across sprints",
   ] },
   { title: "Project Manager", org: "PT Aplikasi Pekerja Indonesia (Jobseeker Company)", dates: "04/2024 – 12/2024", bullets: [
-    "Delivered 20+ product demos to prospective clients, increasing demo-to-deal conversion by 10% within 3 quarters",
-    "Analyzed feedback from 5 enterprise companies to identify 10+ customization needs, leading to a 15% boost in product satisfaction",
-    "Implemented a new documentation standard (timelines, product specs, UI wireframes), achieving 100% on-time delivery across 5 milestones",
-    "Led a team of 3 developers, improving sprint velocity by 20% over 2 quarters through standardized backlog documentation",
-    "Collaborated with UI/UX on 30 custom features and personally designed 10 mockup screens, reducing revision time by 25%",
-    "Maintained relationships with 5 key clients, achieving a 0% churn rate during the project period",
+    "Delivered 20+ product demos to prospective clients within 3 quarters",
+    "Analyzed feedback from 5 enterprise companies to identify 10+ customization needs",
+    "Implemented a new documentation standard (timelines, product specs, UI wireframes) used across 5 milestones",
+    "Led a team of 3 developers and standardized the backlog documentation they worked from",
+    "Collaborated with UI/UX on 30 custom features, designing some of the mockups myself",
+    "Managed 5 key client accounts, all of which stayed on contract throughout my tenure",
   ] },
   { title: "Freelance Associate Product Manager", org: "Ginantech", dates: "12/2023 – 06/2024", bullets: [
-    "Benchmarked 5 competitor platforms to define business processes, reducing implementation complexity by 40%",
-    "Managed a 30+ item product backlog in ClickUp with an 80% sprint completion rate; coordinated UI/UX on 12 screens",
-    "Oversaw development of 3 MVP releases with 100% on-time deployment; delivered 9 test reports catching 45+ bugs before production",
+    "Benchmarked 5 competitor platforms to define the business processes for a B2B platform",
+    "Managed a 30+ item product backlog in ClickUp; coordinated UI/UX on 12 screens",
+    "Oversaw development of 3 MVP releases; delivered 9 test reports catching 45+ bugs before production",
   ] },
   { title: "Business Analyst", org: "PT Accelist Lentera Indonesia", dates: "02/2022 – 09/2023", bullets: [
     "Acted as liaison for 4 business-user teams across automotive and logistics, translating needs into 30+ technical user stories",
-    "Joined 15 requirement-gathering workshops, improving requirement clarity and reducing rework by 20%",
-    "Created 30+ UI/UX wireframes in Figma within FSD, SRS, TSD and BRD documents, reducing design-to-development handoff errors by 30%",
-    "Conducted full-cycle testing for 3 enterprise modules, decreasing post-deployment bugs by 10%",
-    "Trained 50+ end-users, achieving 70% system adoption within the first month of go-live",
+    "Joined 15 requirement-gathering workshops to clarify requirements with business users",
+    "Created UI/UX wireframes in Figma within FSD, SRS, TSD and BRD documents for developer handoff",
+    "Conducted full-cycle testing for 3 enterprise modules",
+    "Trained 50+ end-users: all targeted users stayed active on the system, using about 70% of the requested features",
   ] },
 ];
 
 const builds = [
+  { name: "Let's Study Bible", tag: "Community Bible-reading app", status: "In adoption", url: ["letsstudybible.vercel.app", "https://letsstudybible.vercel.app"], print: true,
+    desc: "Mobile-first web app for groups building a daily reading habit: join by invite link, log chapters on a visual book map, and follow streaks, shared notes and monthly certificates. Next.js, Supabase." },
+  { name: "Moab", tag: "Coffee shop location comparison", status: "Blueprint", url: ["moab-taupe.vercel.app", "https://moab-taupe.vercel.app"], print: true,
+    desc: "Compares residents, offices, campuses and competitors within 1 km of each candidate location. Withholds the score where map data is too thin to trust; scoring weights are not yet field-validated. Next.js, Python." },
   { name: "Tama", tag: "Agentic AI desktop companion", status: "Shipped v1.0", url: ["github.com/philipuscahyadi02-hub/tama", "https://github.com/philipuscahyadi02-hub/tama"],
     desc: "Desktop companion that is a real agentic AI: chat with memory, a Claude Code terminal, Gmail/Calendar/Drive tools, a Telegram bot and productivity features, all running locally. Electron, Claude Agent SDK, MCP." },
   { name: "Onikiri", tag: "Two-thumb samurai reflex game", status: "Shipped · live", url: ["philipuscahyadi02-hub.github.io/onikiri", "https://philipuscahyadi02-hub.github.io/onikiri/"],
@@ -99,7 +106,7 @@ const builds = [
 ];
 
 const projects = [
-  ["Oona Insurance (internal)", "Théa in-house BI platform: Production module improvements, Multifinance and Loss Incurred Daily modules, data flow from raw data to AWS"],
+  ["Oona Insurance (internal)", "Théa in-house BI platform: Production and Renewals improvements; Multifinance, Loss Incurred Daily and Digital & Partnership modules; data flow from raw data to AWS"],
   ["Oona Insurance (internal)", "Power BI reporting suite: Loss Ratio, Portfolio and Production reports and more, tuned with DAX Studio and VertiPaq Analyzer for daily self-service"],
   ["PT Toyota Astra Motor", "Dealer Financing System: cross-system data mapping for credit transactions between manufacturer, dealers and banks; reporting dashboards"],
   ["PT Toyota Astra Motor", "Dealer Financing Improvement: integration with banks' customer systems for seasonal credit, removing manual process steps"],
@@ -119,25 +126,31 @@ const skills = [
 // ---------- layout ----------
 const body = [];
 body.push(p([new TextRun({ text: "Philipus Cahyadi", font: FONT, size: 46, bold: true, color: "111111" })], { after: 20 }));
-body.push(p([r("Data Analyst  ·  Business Analyst  ·  Presales Consultant  ·  Product Manager", { size: 22, color: BLUE, bold: true })], { after: 60 }));
+body.push(p([r("Product Manager", { size: 22, color: BLUE, bold: true })], { after: 60 }));
 body.push(p([
   r("+62 822 6932 2040   |   philipus.cahyadi02@gmail.com   |   North Jakarta   |   ", { size: 18, color: GREY }),
   link("LinkedIn", "https://www.linkedin.com/in/philipuscahyadi0211"),
   r("   |   ", { size: 18, color: GREY }),
   link("GitHub", "https://github.com/philipuscahyadi02-hub"),
+  r("   |   ", { size: 18, color: GREY }),
+  link("Portfolio", "https://philipus-cahyadi-cv.vercel.app"),
 ], { after: 0 }));
 
 body.push(section("SUMMARY"));
-body.push(p([r("Data Analyst and former Business Analyst / Presales Consultant with ~4 years bridging stakeholders, data and engineering across Insurance, Automotive, Logistics, HRMS and B2B platforms. I run requirement gathering, turn complex needs into clear specs, pipelines and dashboards, and lead cross-functional teams to on-time delivery. I also build my own products end to end, directing Claude as a coding agent from PRD to shipped code.")], { align: AlignmentType.JUSTIFIED }));
+body.push(p([r("Product manager with a business analysis and data background: ~4 years across product, BA, presales and data in Insurance, Automotive, Logistics, HRMS and B2B platforms. Currently product owner and developer of Oona Insurance’s in-house BI platform, alongside my Data Analyst role. I run requirement gathering, turn complex needs into clear specs and dashboards, and take products from request through UAT to release. I also build my own products end to end, directing Claude as a coding agent from PRD to shipped code.")], { align: AlignmentType.JUSTIFIED }));
 
 body.push(section("EXPERIENCE"));
 jobs.forEach((j, n) => {
   body.push(roleLine(j.title, j.org, j.dates, { before: n ? 110 : 0 }));
-  j.bullets.forEach((b) => body.push(bullet(b)));
+  j.bullets.forEach((b) => body.push(b.heading ? p([r(b.heading, { bold: true, color: GREY })], { keepNext: true, before: 40, after: 30 }) : bullet(b)));
 });
 
-// The personal builds (Tama, Onikiri, SNITCH, WangKu) live on the website only, not in the
-// printed résumé (the `builds` list above is kept so it is easy to bring back).
+// Only the builds marked `print` go in the résumé; the rest live on the website.
+body.push(section("PERSONAL PRODUCTS"));
+builds.filter((b) => b.print).forEach((b) => {
+  body.push(p([r(b.name, { bold: true }), r(`  ·  ${b.tag}  ·  ${b.status}\t`, { color: GREY }), link(...b.url)], { tabs: rightTab, keepNext: true, after: 20 }));
+  body.push(p([r(b.desc)], { after: 70 }));
+});
 
 body.push(section("KEY CLIENT PROJECTS"));
 projects.forEach(([client, what]) => body.push(new Paragraph({

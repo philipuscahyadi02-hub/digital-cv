@@ -56,7 +56,7 @@ export default function Contact() {
           Let's build something worth shipping.
         </h2>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/60">
-          Open to Business Analyst, Presales, and Product roles. Based in {profile.location}.
+          Open to Product Management roles, as well as Business Analyst and Presales. Based in {profile.location}.
         </p>
 
         <div className="relative mt-10 flex flex-wrap items-center justify-center gap-4">

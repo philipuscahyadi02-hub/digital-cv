@@ -867,3 +867,102 @@
   .lg-row, .lg-track i, .lg { transition: none; }
   .lg-sync.is-on { animation: none; }
 }
+
+/* ================= Let's Study Bible ================= */
+.bp {
+  height: 11rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0.75rem;
+  padding: 12px 14px;
+  background: #fbfaf6;
+  border: 1px solid rgb(var(--fg) / 0.08);
+  color: #0f3b2a;
+}
+.bp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bp-top b { display: block; font-size: 15px; line-height: 1.2; }
+.bp-top small { font-size: 10px; color: #56685f; }
+.bp-streak {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #f4efe3;
+  transition: background 0.3s;
+}
+.bp-streak.is-up { background: #f2b33d; }
+.bp-map { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.bp-map span {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: #ece8dc;
+  transition: background 0.25s, color 0.25s;
+}
+.bp-map .is-read { background: #0f3b2a; color: #fff; }
+.bp-map .is-sel { background: #f2b33d; }
+.bp-cta {
+  padding: 6px;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: #ece8dc;
+  transition: background 0.25s, color 0.25s;
+}
+.bp-cta.is-ready { background: #0f3b2a; color: #fff; }
+.bp-cta.is-saved { background: #d9ebdf; }
+
+/* ================= Moab ================= */
+.mb {
+  height: 11rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.75rem;
+  background: #fff;
+  border: 1px solid rgb(var(--fg) / 0.08);
+  color: #14312a;
+}
+.mb-map {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background:
+    linear-gradient(100deg, transparent 47%, #fff 47% 50%, transparent 50%),
+    linear-gradient(8deg, transparent 58%, #fff 58% 63%, transparent 63%),
+    linear-gradient(172deg, transparent 28%, #fff 28% 31%, transparent 31%),
+    #dfe9e0;
+}
+.mb-area { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s; }
+.mb-area.is-on { opacity: 1; }
+.mb-area > * { position: absolute; transform: translate(-50%, -50%); }
+.mb-ring { width: 92px; height: 92px; border-radius: 50%; background: rgba(11, 79, 58, 0.12); border: 1.5px solid #0b4f3a; }
+.mb-area i { width: 7px; height: 7px; border-radius: 50%; background: #b4491f; border: 1px solid #fff; }
+.mb-area b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  color: #fff;
+  background: #0b4f3a;
+  border: 2px solid #fff;
+}
+.mb-scores { display: grid; gap: 4px; padding: 8px 12px; font-size: 10.5px; font-weight: 700; }
+.mb-scores > div { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr) 1.2rem; align-items: center; gap: 8px; }
+.mb-scores small { font-size: 9px; font-weight: 500; color: #52695f; }
+.mb-scores em { height: 6px; overflow: hidden; border-radius: 99px; background: #e3ebe5; }
+.mb-scores u { display: block; height: 100%; border-radius: 99px; background: #0b4f3a; transform-origin: left; transition: transform 0.7s ease; }
+.mb-scores strong { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bp *, .mb * { transition: none; }
+}

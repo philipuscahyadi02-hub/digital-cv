@@ -8,9 +8,11 @@ import WangkuPreview from "./previews/WangkuPreview";
 import OnikiriPreview from "./previews/OnikiriPreview";
 import TheaPreview from "./previews/TheaPreview";
 import LedgerPreview from "./previews/LedgerPreview";
+import BiblePreview from "./previews/BiblePreview";
+import MoabPreview from "./previews/MoabPreview";
 import BuildGuide from "./BuildGuide";
 
-// Each build wears its own app's colour: Tama pink, SNITCH alarm red/coral, WangKu banking blue, the Ledger in the site's teal.
+// Each build wears its own app's colour: Tama pink, SNITCH alarm red/coral, WangKu banking blue, the Ledger and Moab in the site's teal, Let's Study Bible amber.
 const TONES = {
   tama: {
     card: "hover:border-rose/40",
@@ -60,6 +62,22 @@ const TONES = {
     link: "text-sky",
     bar: "from-sky/80 to-sky/0",
   },
+  bible: {
+    card: "hover:border-amber/40",
+    glow: "bg-amber/15",
+    tag: "text-amber",
+    chip: "border-amber/25 bg-amber/[0.06]",
+    link: "text-amber",
+    bar: "from-amber/80 to-amber/0",
+  },
+  moab: {
+    card: "hover:border-accent/40",
+    glow: "bg-accent/15",
+    tag: "text-accent",
+    chip: "border-accent/25 bg-accent/[0.06]",
+    link: "text-accent",
+    bar: "from-accent/80 to-accent/0",
+  },
 } as const;
 const DEFAULT_TONE = {
   card: "hover:border-accent/30",
@@ -82,7 +100,7 @@ export default function Builds() {
           Things I&apos;ve built
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/60">
-          Work and personal products I&apos;ve taken from PRD to shipped code. The personal ones are on{" "}
+          Work and personal products I&apos;ve taken from PRD to shipped code. Code for several personal ones is on{" "}
           <a
             href={profile.social.github}
             target="_blank"
@@ -119,6 +137,8 @@ export default function Builds() {
                     {b.preview === "onikiri" && <OnikiriPreview />}
                     {b.preview === "thea" && <TheaPreview />}
                     {b.preview === "ledger" && <LedgerPreview />}
+                    {b.preview === "bible" && <BiblePreview />}
+                    {b.preview === "moab" && <MoabPreview />}
                   </>
                 );
                 // A playable build: the preview links straight to the live site (new tab)
