@@ -98,7 +98,7 @@ export const experience: Experience[] = [
       "Served as liaison for 4 business-user teams across automotive and logistics, translating needs into 30+ technical user stories.",
       "Joined 15 requirement-gathering workshops to clarify requirements with business users.",
       "Produced UI/UX wireframes in Figma embedded within FSD, SRS, TSD, and BRD docs for developer handoff.",
-      "Led full-cycle testing across 3 enterprise modules.",
+      "Conducted full-cycle testing across 3 enterprise modules.",
       "Trained 50+ end-users; all targeted users stayed active on the system after go-live.",
     ],
   },
@@ -278,7 +278,7 @@ export const projects: Project[] = [
     sector: "Internal & B2B",
     client: "PT Accelist Lentera Indonesia — Internal",
     name: "Procurement Management Module",
-    description: "Developing a new module to streamline the procurement process.",
+    description: "Worked on a new module to streamline the procurement process.",
   },
   {
     sector: "Automotive",
