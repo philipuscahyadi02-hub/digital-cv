@@ -86,7 +86,7 @@ const jobs = [
     "Joined 15 requirement-gathering workshops to clarify requirements with business users",
     "Created UI/UX wireframes in Figma within FSD, SRS, TSD and BRD documents for developer handoff",
     "Conducted full-cycle testing for 3 enterprise modules",
-    "Trained 50+ end-users: all targeted users stayed active on the system, using about 70% of the requested features",
+    "Trained 50+ end-users; all targeted users stayed active on the system after go-live",
   ] },
 ];
 

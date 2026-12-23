@@ -99,7 +99,7 @@ export const experience: Experience[] = [
       "Joined 15 requirement-gathering workshops to clarify requirements with business users.",
       "Produced UI/UX wireframes in Figma embedded within FSD, SRS, TSD, and BRD docs for developer handoff.",
       "Led full-cycle testing across 3 enterprise modules.",
-      "Trained 50+ end-users: all targeted users stayed active on the system, using about 70% of the requested features.",
+      "Trained 50+ end-users; all targeted users stayed active on the system after go-live.",
     ],
   },
 ];
