@@ -1,8 +1,8 @@
 export const profile = {
   name: "Philipus Cahyadi",
-  roles: ["Data Analyst", "Business Analyst", "Presales Consultant", "Product Manager"],
+  roles: ["Product Manager"],
   tagline:
-    "Bridging technology and purpose, IT Business Analyst passionate about product development and driving social innovation through impactful solutions.",
+    "Product manager who turns stakeholder needs into shipped software and trusted data.",
   location: "North Jakarta, Jakarta",
   email: "philipus.cahyadi02@gmail.com",
   phone: "+62 822 6932 2040",
@@ -13,11 +13,11 @@ export const profile = {
   },
   // Short version for the top of the site: recruiters skim, so lead with who and proof.
   pitch:
-    "~4 years across business analysis, presales, product and data analytics, turning stakeholder needs into shipped software and trusted data across Insurance, Automotive, Logistics, HRMS and B2B — and now building my own products with Claude.",
+    "~4 years across product, business analysis, presales and data in Insurance, Automotive, Logistics, HRMS and B2B. Now product owner and developer on Oona Insurance's in-house BI platform, and building my own products with Claude.",
   stats: [
-    { value: "4 yrs", label: "BA, presales, product & data" },
-    { value: "20+", label: "client demos, +10% demo-to-deal" },
-    { value: "5", label: "products built with Claude" },
+    { value: "4 yrs", label: "product, BA, presales & data" },
+    { value: "20+", label: "client product demos" },
+    { value: "6", label: "personal products built with Claude" },
   ],
   summary:
     "A results-driven professional with a strong foundation in Information Systems and a dedication to continuous technological exploration and relevance. I thrive as the key interface, prioritizing direct stakeholder communication to champion innovation and translate strategic needs into practical, high-impact digital solutions. Proven in bridging the gap between presales discovery and technical execution—delivering across diverse sectors including Automotive, Logistics, HRMS, and B2B Platforms—my core strength lies in solutioning complex challenges into actionable roadmaps. I am committed to leading cross-functional teams and ensuring timely, high-quality delivery of every project.",
@@ -44,11 +44,13 @@ export const experience: Experience[] = [
     title: "Data Analyst — Strategy Division",
     company: "Oona Insurance",
     highlights: [
-      "Automated Statement of Account (SOA) audit and reconciliation across Finance, Underwriting, Claims and Partnerships, saving 2 mandays per reporting cycle and eliminating manual errors in partner validations.",
+      "Product owner and developer of Théa, Oona's in-house BI platform, building with Claude: replaced mostly manual Excel reporting with a single source of truth.",
+      "Built Théa's Multifinance, Loss Incurred Daily and Digital & Partnership modules, taking each from business request through UAT to production.",
+      "Improved Théa's Production and Renewals modules: cross-filtering Channel → Producer slicers, branch drill-down to partner plan, daily trends, like-for-like month comparisons, larger Excel exports and a branch activity report.",
+      "Automated Statement of Account (SOA) audit and reconciliation across Finance, Underwriting, Claims and Partnerships, saving 2 mandays per reporting cycle.",
       "Analyzed underwriting, claims and renewal performance across 10 classes of business and 9 distribution channels, modeling GWP and loss ratio across multi-year cohorts.",
       "Hardened 4 daily stored-procedure pipelines, resolving null-handling and schema issues so datasets land before business hours.",
       "Built and tuned self-service Power BI dashboards that cut the team's reliance on manual Excel reporting for business reviews.",
-      "Théa, Oona's in-house BI platform, as Product Manager and developer building with Claude: improved the main Production module (cross-filtering Channel → Producer slicers, branch drill-down to partner plan, Excel export, daily trends) and built new modules (Multifinance, Loss Incurred Daily, Renewals enhancements), taking each from business request through UAT to release.",
       "Orchestrated the data flow end to end: raw source data → on-premise DWH → analytics DWH → AWS → Théa.",
     ],
   },
@@ -60,7 +62,6 @@ export const experience: Experience[] = [
       "Led full Requirement Gathering for a new Lexus unit implementation, adapting Toyota's existing business processes to the Lexus framework.",
       "Conducted technical assessments across multiple potential projects (ERP for data management, Toyota ERP CR for Surat Jalan, Toyota ticketing for after-sales compliance) to define scope and solution proposals.",
       "Acted as Technical Consultant in Presales, translating client needs into viable technology solutions and supporting internal tools integration design.",
-      "Redefined project scope and pre-requirement documentation, shaping early requirements for streamlined, high-quality delivery.",
       "Managed product delivery through UAT and Warranty phases, tracking issues, ensuring bug fixes, and leading implementation training.",
       "Headed project documentation and UI/UX design for cross-functional alignment; supported development with test cases across sprints.",
     ],
@@ -70,12 +71,12 @@ export const experience: Experience[] = [
     title: "Project Manager",
     company: "PT Aplikasi Pekerja Indonesia (Jobseeker Company)",
     highlights: [
-      "Delivered 20+ product demos to prospective clients, lifting demo-to-deal conversion by 10% within 3 quarters.",
-      "Analyzed feedback from 5 enterprise companies, surfacing 10+ customization needs and a 15% boost in product satisfaction.",
-      "Implemented a new documentation standard (timelines, specs, wireframes), reaching 100% on-time delivery across 5 milestones.",
-      "Led a team of 3 developers, improving sprint velocity by 20% over 2 quarters through standardized backlog documentation.",
-      "Partnered with UI/UX on 30 custom features and personally designed 10 mockup screens, cutting revision time by 25%.",
-      "Sustained 5 key client relationships with a 0% churn rate across the project period.",
+      "Delivered 20+ product demos to prospective clients within 3 quarters.",
+      "Analyzed feedback from 5 enterprise companies, surfacing 10+ customization needs.",
+      "Implemented a new documentation standard (timelines, specs, wireframes) used across 5 milestones.",
+      "Led a team of 3 developers and standardized the backlog documentation they worked from.",
+      "Partnered with UI/UX on 30 custom features, designing some of the mockups myself.",
+      "Managed 5 key client accounts, all of which stayed on contract throughout my tenure.",
     ],
   },
   {
@@ -83,9 +84,9 @@ export const experience: Experience[] = [
     title: "Freelance Associate Product Manager",
     company: "Ginantech",
     highlights: [
-      "Benchmarked 5 competitor platforms to define business processes, cutting implementation complexity by 40%.",
-      "Managed a 30+ item product backlog in ClickUp with an 80% sprint completion rate.",
-      "Coordinated with UI/UX to design 12 screens and oversaw 3 MVP release cycles, all shipped on time.",
+      "Benchmarked 5 competitor platforms to define the business processes for a B2B platform.",
+      "Managed a 30+ item product backlog in ClickUp.",
+      "Coordinated with UI/UX to design 12 screens and oversaw 3 MVP release cycles.",
       "Led QA across releases, delivering 9 detailed test reports and catching 45+ bugs before production.",
     ],
   },
@@ -95,10 +96,10 @@ export const experience: Experience[] = [
     company: "PT Accelist Lentera Indonesia",
     highlights: [
       "Served as liaison for 4 business-user teams across automotive and logistics, translating needs into 30+ technical user stories.",
-      "Joined 15 requirement-gathering workshops, improving requirement clarity and cutting rework by 20%.",
-      "Produced 30+ UI/UX wireframes in Figma embedded within FSD, SRS, TSD, and BRD docs, reducing design-to-dev handoff errors by 30%.",
-      "Led full-cycle testing across 3 enterprise modules, decreasing post-deployment bugs by 10%.",
-      "Trained 50+ end-users, reaching 70% system adoption within the first month of go-live.",
+      "Joined 15 requirement-gathering workshops to clarify requirements with business users.",
+      "Produced UI/UX wireframes in Figma embedded within FSD, SRS, TSD, and BRD docs for developer handoff.",
+      "Led full-cycle testing across 3 enterprise modules.",
+      "Trained 50+ end-users: all targeted users stayed active on the system, using about 70% of the requested features.",
     ],
   },
 ];
@@ -130,7 +131,7 @@ export const skills = {
     "Data Warehousing (DWH)",
     "API (JSON)",
   ],
-  // What I've actually built with Claude: Tama, WangKu, SNITCH, the Transaction Ledger and this site.
+  // What I've actually built with Claude: Tama, WangKu, SNITCH, Onikiri, the Transaction Ledger, Let's Study Bible, Moab and this site.
   claude: [
     "Claude Code (agentic coding)",
     "Claude Agent SDK",
@@ -170,7 +171,7 @@ export type Build = {
   /** Show as a wide card across the whole row. */
   featured?: boolean;
   /** Optional animated preview at the top of the card. */
-  preview?: "tama" | "snitch" | "wangku" | "onikiri" | "thea" | "ledger";
+  preview?: "tama" | "snitch" | "wangku" | "onikiri" | "thea" | "ledger" | "bible" | "moab";
   /** A build guide (.md in /public) shown in a pop-up on the card. */
   guide?: string;
 };
@@ -180,12 +181,32 @@ export const builds: Build[] = [
     name: "Théa",
     tagline: "In-house BI platform · Oona Insurance",
     description:
-      "My part, as Product Manager and developer building with Claude: improved the main Production module (cross-filtering Channel → Producer slicers, branch drill-down to partner plan, Excel export, daily trends), built the Multifinance and Loss Incurred Daily modules, and added Renewals enhancements, taking each from business request through UAT to release.",
+      "Replaces mostly manual Excel reports with a single source of truth for the business. As product owner and developer, building with Claude, I built the Multifinance, Loss Incurred Daily and Digital & Partnership modules (partner-to-product drill-down, run rate to budget), and improved Production and Renewals with cross-filtering slicers, branch drill-down to partner plan, daily trends and Excel exports.",
     stack: ["Claude Code", "Next.js", "SQL", "Product Management", "UAT"],
-    status: "Internal · Oona",
-    statusTone: "info",
     featured: true,
     preview: "thea",
+  },
+  {
+    name: "Let's Study Bible",
+    tagline: "Community Bible-reading app",
+    description:
+      "A mobile-first web app, in English and Indonesian, for reading the Bible daily as a group. Members join by invite link, log chapters on a visual book map, and follow the group board, streaks, shared notes and monthly certificates. Email reminders run on a daily schedule, and access rules are enforced in the database with row-level security.",
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Edge Functions", "Google Sign-In", "Vercel"],
+    repo: "https://github.com/philipuscahyadi02-hub/letsstudybible",
+    live: "https://letsstudybible.vercel.app",
+    status: "In adoption",
+    statusTone: "info",
+    preview: "bible",
+  },
+  {
+    name: "Moab",
+    tagline: "Coffee shop location comparison",
+    description:
+      "Pin 2–3 locations in Jakarta or Bandar Lampung and compare residents, offices, campuses, crowd-pullers and competing coffee shops within 1 km. A Python pipeline turns open map and population data into a score with a confidence level, and withholds the score where mapping is too thin. Includes a competitor page and a printable outlet marketing brief. The scoring weights are assumptions, not yet field-validated.",
+    stack: ["Next.js", "TypeScript", "MapLibre", "Python", "DuckDB", "Neon Postgres", "Google Places API"],
+    live: "https://moab-taupe.vercel.app",
+    status: "Blueprint",
+    preview: "moab",
   },
   {
     name: "Tama",
@@ -244,7 +265,7 @@ export const projects: Project[] = [
     client: "Oona Insurance — Internal",
     name: "Théa — In-house BI Platform",
     description:
-      "Product Manager and developer building with Claude: improved the Production module, built Multifinance and Loss Incurred Daily, and orchestrated the data flow from raw data through on-premise and analytics warehouses to AWS and the platform.",
+      "Product owner and developer, building with Claude: improved the Production and Renewals modules, built Multifinance, Loss Incurred Daily and Digital & Partnership, and orchestrated the data flow from raw data through on-premise and analytics warehouses to AWS and the platform.",
   },
   {
     sector: "Insurance",
